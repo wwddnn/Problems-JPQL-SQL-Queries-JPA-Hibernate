@@ -24,10 +24,18 @@ public class Uri2602Application implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+
+        //SQL Query
         List<CustomerMinProjection> list = repository.search1("MG");
         List<CustomerMinDTO> result1 = list.stream().map(x -> new CustomerMinDTO(x)).collect(Collectors.toList());
 
         for(CustomerMinDTO obj : result1) {
+            System.out.println(obj);
+        }
+
+        //JPQL Query
+        List<CustomerMinDTO> list2 = repository.search2("RS");
+        for(CustomerMinDTO obj : list2) {
             System.out.println(obj);
         }
     }
