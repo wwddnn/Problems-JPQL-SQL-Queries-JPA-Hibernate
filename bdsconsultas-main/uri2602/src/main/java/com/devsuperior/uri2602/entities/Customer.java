@@ -8,77 +8,84 @@ import jakarta.persistence.Table;
 @Table(name = "customers")
 public class Customer {
 
-	@Id
-	private Long id;
-	private String name;
-	private String street;
-	private String city;
-	private String state;
-	private Double creditLimit;
-	
-	public Customer() {
-	}
+    @Id
+    private Long id;
+    private String name;
+    private String street;
+    private String city;
+    private String state;
+    private Double creditLimit;
 
-	public Customer(Long id, String name, String street, String city, String state, Double creditLimit) {
-		this.id = id;
-		this.name = name;
-		this.street = street;
-		this.city = city;
-		this.state = state;
-		this.creditLimit = creditLimit;
-	}
+    public Customer() {
 
-	public Long getId() {
-		return id;
-	}
+    }
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    public Customer(Long id, String name, String street, String city, String state, Double creditLimit) {
+        this.id = id;
+        this.name = name;
+        this.street = street;
+        this.city = city;
+        this.state = state;
+        this.creditLimit = creditLimit;
+    }
 
-	public String getName() {
-		return name;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public String getStreet() {
-		return street;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public void setStreet(String street) {
-		this.street = street;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	public String getCity() {
-		return city;
-	}
+    public String getStreet() {
+        return street;
+    }
 
-	public void setCity(String city) {
-		this.city = city;
-	}
+    public void setStreet(String street) {
+        this.street = street;
+    }
 
-	public String getState() {
-		return state;
-	}
+    public String getCity() {
+        return city;
+    }
 
-	public void setState(String state) {
-		this.state = state;
-	}
+    public void setCity(String city) {
+        this.city = city;
+    }
 
-	public Double getCreditLimit() {
-		return creditLimit;
-	}
+    public String getState() {
+        return state;
+    }
 
-	public void setCreditLimit(Double creditLimit) {
-		this.creditLimit = creditLimit;
-	}
+    public void setState(String state) {
+        this.state = state;
+    }
 
-	@Override
-	public String toString() {
-		return "Customer [id=" + id + ", name=" + name + ", street=" + street + ", city=" + city + ", state=" + state
-				+ ", creditLimit=" + creditLimit + "]";
-	}
+    public Double getCreditLimit() {
+        return creditLimit;
+    }
+
+    public void setCreditLimit(Double creditLimit) {
+        this.creditLimit = creditLimit;
+    }
+
+    @Override
+    public String toString() {
+        return "Customer{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", street='" + street + '\'' +
+                ", city='" + city + '\'' +
+                ", state='" + state + '\'' +
+                ", creditLimit=" + creditLimit +
+                '}';
+    }
 }
