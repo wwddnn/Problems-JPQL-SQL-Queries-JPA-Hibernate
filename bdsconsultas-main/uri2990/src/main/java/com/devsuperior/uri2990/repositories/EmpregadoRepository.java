@@ -1,5 +1,6 @@
 package com.devsuperior.uri2990.repositories;
 
+import com.devsuperior.uri2990.dto.EmpregadoDeptDTO;
 import com.devsuperior.uri2990.projections.EmpregadoDeptProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -18,4 +19,11 @@ public interface EmpregadoRepository extends JpaRepository<Empregado, String> {
             + "WHERE trabalha.cpf_emp IS NULL "
             + "ORDER BY empregados.cpf ")
     List<EmpregadoDeptProjection> search1();
+
+    //JPQL Query
+    @Query(value = "SELECT new com.devsuperior.uri2990.dto.EmpregadoDeptDTO (obj.cpf, obj.enome, obj.departamento.dnome) "
+            + "FROM Empregado obj "
+            + "WHERE obj.projetosOndeTrabalha IS EMPTY "
+            + "ORDER BY obj.cpf ")
+    List<EmpregadoDeptDTO> search2();
 }
